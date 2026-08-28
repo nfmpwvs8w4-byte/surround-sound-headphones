@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Surround Sound Headphones - Spatial Audio Experience</title>
+    <title>Surround Sound Headphones - 6 Direction Spatial Audio</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <header class="header">
-            <h1>🎧 Surround Sound Headphones</h1>
-            <p>Transform your audio into an immersive spatial experience</p>
+            <h1>🎧 Surround Sound Headphones - 6 Direction</h1>
+            <p>Transform your audio into immersive spatial experience with 6-speaker system</p>
         </header>
 
         <!-- Main Content -->
@@ -51,33 +51,81 @@
                 </div>
             </section>
 
-            <!-- Spatial Positioning -->
-            <section class="section spatial-section">
-                <h2>Spatial Positioning</h2>
-                <p>Click or drag to position the sound in 3D space around your head</p>
-                <div class="spatial-visualizer">
-                    <canvas id="spatialCanvas" width="300" height="300"></canvas>
-                    <div class="spatial-info">
-                        <p>Azimuth: <span id="azimuthValue">0°</span></p>
-                        <p>Elevation: <span id="elevationValue">0°</span></p>
-                        <p>Distance: <span id="distanceValue">1.0</span></p>
+            <!-- 6-Speaker Selection -->
+            <section class="section speakers-section">
+                <h2>6-Speaker Configuration</h2>
+                <p>Select which speakers you want to enable for surround effect</p>
+                <div class="speakers-grid">
+                    <div class="speaker-card">
+                        <div class="speaker-icon front">🎯</div>
+                        <label class="speaker-label">
+                            <input type="checkbox" class="speaker-toggle" data-speaker="front" checked>
+                            <span>Front (0°)</span>
+                        </label>
+                        <p class="speaker-description">Center front position</p>
                     </div>
+                    <div class="speaker-card">
+                        <div class="speaker-icon back">🎯</div>
+                        <label class="speaker-label">
+                            <input type="checkbox" class="speaker-toggle" data-speaker="back" checked>
+                            <span>Back (180°)</span>
+                        </label>
+                        <p class="speaker-description">Center back position</p>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-icon left">🎯</div>
+                        <label class="speaker-label">
+                            <input type="checkbox" class="speaker-toggle" data-speaker="left" checked>
+                            <span>Left (270°)</span>
+                        </label>
+                        <p class="speaker-description">Far left position</p>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-icon right">🎯</div>
+                        <label class="speaker-label">
+                            <input type="checkbox" class="speaker-toggle" data-speaker="right" checked>
+                            <span>Right (90°)</span>
+                        </label>
+                        <p class="speaker-description">Far right position</p>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-icon top">🎯</div>
+                        <label class="speaker-label">
+                            <input type="checkbox" class="speaker-toggle" data-speaker="top" checked>
+                            <span>Top (90° Elev)</span>
+                        </label>
+                        <p class="speaker-description">Above head position</p>
+                    </div>
+                    <div class="speaker-card">
+                        <div class="speaker-icon bottom">🎯</div>
+                        <label class="speaker-label">
+                            <input type="checkbox" class="speaker-toggle" data-speaker="bottom" checked>
+                            <span>Bottom (-90° Elev)</span>
+                        </label>
+                        <p class="speaker-description">Below head position</p>
+                    </div>
+                </div>
+                <div class="speaker-presets">
+                    <button class="preset-btn" data-preset="stereo-only">Stereo Only (L+R)</button>
+                    <button class="preset-btn" data-preset="surround-4">Surround 4.0 (F+B+L+R)</button>
+                    <button class="preset-btn" data-preset="surround-6">Surround 6.0 (All)</button>
+                    <button class="preset-btn" data-preset="height-only">Height Only (Top+Bottom)</button>
                 </div>
             </section>
 
-            <!-- Intensity Controls -->
-            <section class="section intensity-section">
-                <h2>Intensity & Effects</h2>
+            <!-- Spatial Controls -->
+            <section class="section spatial-section">
+                <h2>Spatial Positioning</h2>
                 <div class="control-grid">
+                    <div class="control-group">
+                        <label for="depthSlider">Speaker Spacing/Depth:</label>
+                        <input type="range" id="depthSlider" min="0" max="100" value="50">
+                        <span id="depthValue">50%</span>
+                    </div>
                     <div class="control-group">
                         <label for="intensitySlider">Surround Intensity:</label>
                         <input type="range" id="intensitySlider" min="0" max="100" value="50">
                         <span id="intensityValue">50%</span>
-                    </div>
-                    <div class="control-group">
-                        <label for="depthSlider">Depth/Distance:</label>
-                        <input type="range" id="depthSlider" min="0" max="100" value="50">
-                        <span id="depthValue">50%</span>
                     </div>
                     <div class="control-group">
                         <label for="spreadSlider">Stereo Width:</label>
@@ -89,21 +137,6 @@
                         <input type="range" id="rotationSlider" min="0" max="100" value="0">
                         <span id="rotationValue">0%</span>
                     </div>
-                </div>
-            </section>
-
-            <!-- Effect Presets -->
-            <section class="section presets-section">
-                <h2>Effect Presets</h2>
-                <div class="preset-buttons">
-                    <button class="preset-btn" data-preset="mono">Mono</button>
-                    <button class="preset-btn" data-preset="stereo">Stereo</button>
-                    <button class="preset-btn" data-preset="surround-front">Front Surround</button>
-                    <button class="preset-btn" data-preset="surround-rear">Rear Surround</button>
-                    <button class="preset-btn" data-preset="surround-full">Full Surround</button>
-                    <button class="preset-btn" data-preset="rotating">Rotating</button>
-                    <button class="preset-btn" data-preset="pulsing">Pulsing</button>
-                    <button class="preset-btn" data-preset="immersive">Immersive</button>
                 </div>
             </section>
 
@@ -144,6 +177,14 @@
                     <span>Peak Level: <span id="peakInfo">-∞ dB</span></span>
                 </div>
             </section>
+
+            <!-- Speaker Status -->
+            <section class="section status-section">
+                <h2>Speaker Status</h2>
+                <div class="status-display" id="statusDisplay">
+                    <p>All 6 speakers enabled</p>
+                </div>
+            </section>
         </div>
     </div>
 
@@ -151,8 +192,8 @@
     <audio id="audioElement" crossorigin="anonymous"></audio>
 
     <!-- Scripts -->
-    <script src="audio-engine.js"></script>
-    <script src="ui-controls.js"></script>
+    <script src="six-direction-engine.js"></script>
+    <script src="six-direction-ui.js"></script>
     <script src="visualization.js"></script>
 </body>
 </html>
