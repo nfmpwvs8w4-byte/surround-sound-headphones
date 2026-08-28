@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surround Sound Headphones - Spatial Audio Experience</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎧 Surround Sound Headphones</h1>
+            <p>Transform your audio into an immersive spatial experience</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Audio Input Section -->
+            <section class="section audio-input-section">
+                <h2>Audio Input</h2>
+                <div class="input-controls">
+                    <div class="control-group">
+                        <label for="audioInput">Upload or Stream Audio:</label>
+                        <input type="file" id="audioInput" accept="audio/*">
+                    </div>
+                    <div class="control-group">
+                        <label for="audioUrl">Or paste an audio URL:</label>
+                        <input type="text" id="audioUrl" placeholder="https://example.com/audio.mp3">
+                        <button id="loadUrlBtn">Load URL</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Playback Controls -->
+            <section class="section playback-section">
+                <h2>Playback Controls</h2>
+                <div class="player-controls">
+                    <button id="playBtn" class="btn btn-primary">▶ Play</button>
+                    <button id="pauseBtn" class="btn btn-secondary">⏸ Pause</button>
+                    <button id="stopBtn" class="btn btn-secondary">⏹ Stop</button>
+                </div>
+                <div class="progress-container">
+                    <input type="range" id="progressBar" min="0" max="100" value="0">
+                    <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                </div>
+                <div class="volume-container">
+                    <label for="masterVolume">Master Volume:</label>
+                    <input type="range" id="masterVolume" min="0" max="100" value="70">
+                    <span id="volumeValue">70%</span>
+                </div>
+            </section>
+
+            <!-- Spatial Positioning -->
+            <section class="section spatial-section">
+                <h2>Spatial Positioning</h2>
+                <p>Click or drag to position the sound in 3D space around your head</p>
+                <div class="spatial-visualizer">
+                    <canvas id="spatialCanvas" width="300" height="300"></canvas>
+                    <div class="spatial-info">
+                        <p>Azimuth: <span id="azimuthValue">0°</span></p>
+                        <p>Elevation: <span id="elevationValue">0°</span></p>
+                        <p>Distance: <span id="distanceValue">1.0</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Intensity Controls -->
+            <section class="section intensity-section">
+                <h2>Intensity & Effects</h2>
+                <div class="control-grid">
+                    <div class="control-group">
+                        <label for="intensitySlider">Surround Intensity:</label>
+                        <input type="range" id="intensitySlider" min="0" max="100" value="50">
+                        <span id="intensityValue">50%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="depthSlider">Depth/Distance:</label>
+                        <input type="range" id="depthSlider" min="0" max="100" value="50">
+                        <span id="depthValue">50%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="spreadSlider">Stereo Width:</label>
+                        <input type="range" id="spreadSlider" min="0" max="100" value="70">
+                        <span id="spreadValue">70%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="rotationSlider">Rotation Speed:</label>
+                        <input type="range" id="rotationSlider" min="0" max="100" value="0">
+                        <span id="rotationValue">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Effect Presets -->
+            <section class="section presets-section">
+                <h2>Effect Presets</h2>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="mono">Mono</button>
+                    <button class="preset-btn" data-preset="stereo">Stereo</button>
+                    <button class="preset-btn" data-preset="surround-front">Front Surround</button>
+                    <button class="preset-btn" data-preset="surround-rear">Rear Surround</button>
+                    <button class="preset-btn" data-preset="surround-full">Full Surround</button>
+                    <button class="preset-btn" data-preset="rotating">Rotating</button>
+                    <button class="preset-btn" data-preset="pulsing">Pulsing</button>
+                    <button class="preset-btn" data-preset="immersive">Immersive</button>
+                </div>
+            </section>
+
+            <!-- Advanced Settings -->
+            <section class="section advanced-section">
+                <h2>Advanced Settings</h2>
+                <div class="control-grid">
+                    <div class="control-group">
+                        <label for="bassBoost">Bass Boost:</label>
+                        <input type="range" id="bassBoost" min="0" max="100" value="0">
+                        <span id="bassBoostValue">0%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="reverbAmount">Reverb Amount:</label>
+                        <input type="range" id="reverbAmount" min="0" max="100" value="20">
+                        <span id="reverbAmountValue">20%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="hrtfAmount">HRTF Intensity:</label>
+                        <input type="range" id="hrtfAmount" min="0" max="100" value="80">
+                        <span id="hrtfAmountValue">80%</span>
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="headTracking">
+                            Enable Head Tracking (if available)
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualization -->
+            <section class="section visualization-section">
+                <h2>Audio Visualization</h2>
+                <canvas id="visualizer" width="800" height="200"></canvas>
+                <div class="analyzer-info">
+                    <span>Frequency Range: <span id="freqInfo">0 Hz</span></span>
+                    <span>Peak Level: <span id="peakInfo">-∞ dB</span></span>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Audio Context Elements -->
+    <audio id="audioElement" crossorigin="anonymous"></audio>
+
+    <!-- Scripts -->
+    <script src="audio-engine.js"></script>
+    <script src="ui-controls.js"></script>
+    <script src="visualization.js"></script>
+</body>
+</html>
